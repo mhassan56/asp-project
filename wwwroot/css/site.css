@@ -1,38 +1,91 @@
-html {
-  font-size: 14px;
-}
-
-@media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
-}
-
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-.navbar-light .navbar-brand:focus-visible, .navbar-light .navbar-nav .nav-link:focus-visible {
-  outline: 2px solid #212529;
-  outline-offset: 2px;
-  border-radius: 2px;
-  box-shadow: none;
-}
-
-html {
-  position: relative;
-  min-height: 100%;
+:root {
+    --ink: #14312b;
+    --paper: #eef4f2;
+    --tag: #f6c453;
 }
 
 body {
-  margin-bottom: 60px;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Bricolage Grotesque", system-ui, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
 
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
-  text-align: end;
+main {
+    flex: 1;
 }
 
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
+h1 {
+    font-weight: 800;
+}
+
+.site-nav, .site-footer, .band {
+    background: var(--ink);
+    color: #fff;
+}
+
+    .site-nav .nav-link.active {
+        color: var(--tag);
+    }
+
+.site-footer {
+    padding: 1.25rem 0;
+    text-align: center;
+}
+
+.band {
+    border-radius: 18px;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.panel {
+    background: #fff;
+    border-radius: 18px;
+    padding: .5rem 1.25rem;
+}
+
+.table {
+    margin: 0;
+    vertical-align: middle;
+}
+
+    .table > * > * > * {
+        padding: 1rem .5rem;
+    }
+
+.price {
+    display: inline-block;
+    white-space: nowrap;
+    background: var(--tag);
+    font-weight: 600;
+    padding: .2rem .8rem .2rem 1.2rem;
+    clip-path: polygon(12px 0, 100% 0, 100% 100%, 12px 100%, 0 50%);
+}
+
+.auth-card {
+    max-width: 420px;
+    margin: 2rem auto;
+    background: #fff;
+    border-radius: 18px;
+    padding: 2rem;
+    border-top: 8px solid var(--tag);
+}
+
+.btn-main {
+    background: var(--tag);
+    color: var(--ink);
+    font-weight: 600;
+}
+
+    .btn-main:hover {
+        background: #ffd577;
+        color: var(--ink);
+    }
+
+.auth-card a {
+    color: #0f766e;
+    font-weight: 600;
 }

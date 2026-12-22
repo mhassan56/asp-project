@@ -1,60 +1,29 @@
 ﻿@using my_web_app.Dto
-@model UserDto 
+@model UserDto
+@{
+    ViewData["Title"] = "Register";
+}
 
-<div class="container mt-5">
-    <div class="row justify-content-center">
-        <div class="col-md-5">
+<div class="auth-card">
+    <h1 class="mb-4">Create account</h1>
 
-            <div class="card shadow">
-                
-                <div class="card-header bg-success text-white text-center">
-                    <h3>Registration Form</h3>
-                </div>
+    @if (ViewBag.ErrorMessage != null)
+    {
+        <div class="alert alert-danger">@ViewBag.ErrorMessage</div>
+    }
 
-                <div class="card-body">
+    <form asp-controller="Auth" asp-action="CreateUser" method="post">
+        <label class="form-label" for="Username">Username</label>
+        <input type="text" class="form-control mb-3" asp-for="Username" required>
 
-                    <div>@ViewBag.ErrorMessage</div>
+        <label class="form-label" for="Email">Email address</label>
+        <input type="email" class="form-control mb-3" asp-for="Email" required>
 
-                    <form asp-action="CreateUser"> 
+        <label class="form-label" for="Password">Password</label>
+        <input type="password" class="form-control mb-4" asp-for="Password" required>
 
-                        <!-- Username -->
-                        <div class="mb-3">
-                            <label class="form-label">Username</label>
-                            <input type="text" class="form-control" name="username" asp-for="Username"
-                                   placeholder="Enter your username" required>
-                        </div>
+        <button type="submit" class="btn btn-main w-100">Create account</button>
+    </form>
 
-                        <!-- Email -->
-                        <div class="mb-3">
-                            <label class="form-label">Email Address</label>
-                            <input type="email" class="form-control" name = "email" asp-for="Email"
-                                   placeholder="Enter your email" required>
-                        </div>
-
-                        <!-- Password -->
-                        <div class="mb-3">
-                            <label class="form-label">Password</label>
-                            <input type="password" class="form-control" name ="password" asp-for="Password"
-                                   placeholder="Enter your password"
-                                    required>
-                        </div>
-
-
-                        <!-- Register Button -->
-                        <input type="submit" class="btn btn-success w-100" value="Register"/>
-  
-
-                    </form>
-
-                </div>
-
-                <div class="card-footer text-center">
-                    Already have an account?
-                    <a asp-action="login">Login Here</a>
-                </div>
-
-            </div>
-
-        </div>
-    </div>
+    <p class="text-center mt-3 mb-0">Already have an account? <a asp-action="Login">Login here</a></p>
 </div>

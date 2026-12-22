@@ -9,7 +9,6 @@ namespace my_web_app.Controllers
 {
     public class AuthController(AppDbContext _context) : Controller
     {
-        // Built into ASP.NET Core: salted PBKDF2 hashing
         private readonly PasswordHasher<User> _passwordHasher = new();
 
         public IActionResult Login()
@@ -23,8 +22,6 @@ namespace my_web_app.Controllers
             return View();
         }
 
-        [HttpPost]
-        [ValidateAntiForgeryToken]
         public async Task<IActionResult> CreateUser(UserDto dto)
         {
             if (dto == null || string.IsNullOrEmpty(dto.Username) || string.IsNullOrEmpty(dto.Email) || string.IsNullOrEmpty(dto.Password))
@@ -42,7 +39,6 @@ namespace my_web_app.Controllers
                     Username = dto.Username
                 };
 
-                // Store only the hash, never the plain password
                 user.Password = _passwordHasher.HashPassword(user, dto.Password);
 
                 _context.Users.Add(user);
@@ -57,8 +53,6 @@ namespace my_web_app.Controllers
             TempData["SuccessMessage"] = "User created Successfully. Please Login";
             return RedirectToAction("Login");
         }
-        [HttpPost]
-        [ValidateAntiForgeryToken]
         public async Task<IActionResult> loginUser(UserDto dto)
         {
             if (dto == null || string.IsNullOrEmpty(dto.Email) || string.IsNullOrEmpty(dto.Password))
@@ -83,7 +77,6 @@ namespace my_web_app.Controllers
                     return View("login");
                 }
 
-                // The hash uses older settings: replace it with a stronger one
                 if (result == PasswordVerificationResult.SuccessRehashNeeded)
                 {
                     isUserExist.Password = _passwordHasher.HashPassword(isUserExist, dto.Password);
@@ -102,7 +95,6 @@ namespace my_web_app.Controllers
             }
             catch (FormatException)
             {
-                // Old accounts saved as plain text are not valid hashes
                 return PasswordVerificationResult.Failed;
             }
         }

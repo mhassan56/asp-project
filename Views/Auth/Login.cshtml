@@ -1,56 +1,35 @@
 ﻿@using my_web_app.Dto
-
 @model UserDto
-<div class="container mt-5">
-    <div class="row justify-content-center">
-        <div class="col-md-5">
+@{
+    ViewData["Title"] = "Login";
+}
 
-            <div class="card shadow">
-                <div class="card-header bg-primary text-white text-center">
-                    <h3>Login Form</h3>
-                </div>
-                <div>@ViewBag.SuccessMessage</div>
-                <div>@ViewBag.ErrorMessage</div>
-                <div class="card-body">
+<div class="auth-card">
+    <h1 class="mb-4">Login</h1>
 
-                    <form asp-action="loginUser">
-                        <!-- Email -->
-                        <div class="mb-3">
-                            <label class="form-label">Email Address</label>
-                            <input type="email" class="form-control"
-                                   placeholder="Enter your email" required name="Email" asp-for="Email">
-                        </div>
+    @if (ViewBag.SuccessMessage != null)
+    {
+        <div class="alert alert-success">@ViewBag.SuccessMessage</div>
+    }
+    @if (ViewBag.ErrorMessage != null)
+    {
+        <div class="alert alert-danger">@ViewBag.ErrorMessage</div>
+    }
 
-                        <!-- Password -->
-                        <div class="mb-3">
-                            <label class="form-label">Password</label>
-                            <input type="password" class="form-control"
-                                   placeholder="Enter your password" required name="Password" asp-for="Password">
-                        </div>
+    <form asp-controller="Auth" asp-action="loginUser" method="post">
+        <label class="form-label" for="Email">Email address</label>
+        <input type="email" class="form-control mb-3" asp-for="Email" required>
 
-                        <!-- Remember Me -->
-                        <div class="mb-3 form-check">
-                            <input type="checkbox" class="form-check-input"
-                                   id="remember">
-                            <label class="form-check-label" for="remember">
-                                Remember Me
-                            </label>
-                        </div>
+        <label class="form-label" for="Password">Password</label>
+        <input type="password" class="form-control mb-3" asp-for="Password" required>
 
-                        <!-- Login Button -->
-                        <input type="submit" value="Login" class="btn btn-primary w-100" />
-
-                    </form>
-
-                </div>
-
-                <div class="card-footer text-center">
-                    Don't have an account?
-                    <a asp-action="register">Register Here</a>
-                </div>
-
-            </div>
-
+        <div class="form-check mb-3">
+            <input type="checkbox" class="form-check-input" id="remember">
+            <label class="form-check-label" for="remember">Remember me</label>
         </div>
-    </div>
+
+        <button type="submit" class="btn btn-main w-100">Login</button>
+    </form>
+
+    <p class="text-center mt-3 mb-0">Don't have an account? <a asp-action="Register">Register here</a></p>
 </div>

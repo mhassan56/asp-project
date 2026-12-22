@@ -13,8 +13,6 @@ namespace my_web_app.Controllers
             return View(products);
         }
 
-        [HttpPost]
-        [ValidateAntiForgeryToken]
         public async Task<IActionResult> AddProduct(Product product)
         {
             if (ModelState.IsValid)
@@ -23,12 +21,9 @@ namespace my_web_app.Controllers
                 await _context.SaveChangesAsync();
             }
 
-            // Redirect so that refreshing the page does not add it twice
             return RedirectToAction("Index");
         }
 
-        [HttpPost]
-        [ValidateAntiForgeryToken]
         public async Task<IActionResult> EditProduct(Product product)
         {
             var existing = await _context.Products.FindAsync(product.ProductId);
@@ -43,8 +38,6 @@ namespace my_web_app.Controllers
             return RedirectToAction("Index");
         }
 
-        [HttpPost]
-        [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteProduct(int productId)
         {
             var existing = await _context.Products.FindAsync(productId);
