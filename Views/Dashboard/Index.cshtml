@@ -1,221 +1,95 @@
-﻿<!-- Bootstrap CSS -->
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-
-<div class="container mt-5">
-
-    <!-- Heading and Add Button -->
-    <div class="d-flex justify-content-between align-items-center mb-4">
-
-        <h2>Product Details</h2>
-
-        <button class="btn btn-primary"
-                data-bs-toggle="modal"
-                data-bs-target="#productModal">
-            + Add Product
-        </button>
-
+﻿@using System.Globalization
+@model List<Product>
+@{
+    ViewData["Title"] = "Products";
+}
+<div class="band d-flex flex-wrap gap-3 justify-content-between align-items-center">
+    <div>
+        <h1>Products</h1>
+        <div>@Model.Count in your store</div>
     </div>
-
-    <!-- Product Table -->
-    <div class="table-responsive">
-
-        <table class="table table-bordered table-striped table-hover text-center">
-
-            <thead class="table-dark">
-                <tr>
-                    <th>Product Name</th>
-                    <th>Product Description</th>
-                    <th>Product Price</th>
-                    <th>Product Variation</th>
-                    <th>Actions</th>
-                </tr>
-            </thead>
-
-            <tbody id="productTable">
-
-                <tr>
-                    <td>Laptop</td>
-                    <td>HP Core i5 Laptop</td>
-                    <td>150000</td>
-                    <td>8GB, 16GB RAM</td>
-                    <td>
-                        <button class="btn btn-warning btn-sm">Edit</button>
-                        <button class="btn btn-danger btn-sm">Delete</button>
-                    </td>
-                </tr>
-
-                <tr>
-                    <td>Mobile</td>
-                    <td>Samsung Galaxy Mobile</td>
-                    <td>85000</td>
-                    <td>128GB, 256GB</td>
-                    <td>
-                        <button class="btn btn-warning btn-sm">Edit</button>
-                        <button class="btn btn-danger btn-sm">Delete</button>
-                    </td>
-                </tr>
-
-            </tbody>
-
-        </table>
-
-    </div>
-
+    <button class="btn btn-main btn-lg" data-bs-toggle="modal" data-bs-target="#productModal">Add product</button>
 </div>
 
+<div class="panel table-responsive">
+    <table class="table table-hover">
+        <thead>
+            <tr><th>Name</th><th>Description</th><th>Price</th><th>Variation</th><th class="text-end">Actions</th></tr>
+        </thead>
+        <tbody>
+            @foreach (var p in Model)
+            {
+                <tr>
+                    <td class="fw-semibold">@p.ProductName</td>
+                    <td>@p.ProductDescription</td>
+                    <td><span class="price">Rs @p.ProductPrice.ToString("N2")</span></td>
+                    <td>@p.ProductVariation</td>
+                    <td class="text-end text-nowrap">
+                        <button class="btn btn-outline-success btn-sm" data-bs-toggle="modal" data-bs-target="#productModal"
+                                data-id="@p.ProductId" data-name="@p.ProductName" data-description="@p.ProductDescription"
+                                data-price="@p.ProductPrice.ToString(CultureInfo.InvariantCulture)" data-variation="@p.ProductVariation">
+                            Edit
+                        </button>
+                        <form asp-controller="Dashboard" asp-action="DeleteProduct" method="post" class="d-inline"
+                              onsubmit="return confirm('Delete this product?');">
+                            <input type="hidden" name="productId" value="@p.ProductId">
+                            <button type="submit" class="btn btn-outline-danger btn-sm">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+            @if (Model.Count == 0)
+            {
+                <tr><td colspan="5" class="text-center py-5">No products yet. Use “Add product” to create your first one.</td></tr>
+            }
+        </tbody>
+    </table>
+</div>
 
-<!-- Add Product Modal -->
 <div class="modal fade" id="productModal" tabindex="-1">
-
     <div class="modal-dialog modal-dialog-centered">
-
         <div class="modal-content">
-
-            <!-- Modal Header -->
-            <div class="modal-header bg-primary text-white">
-
-                <h5 class="modal-title">Add New Product</h5>
-
-                <button type="button"
-                        class="btn-close btn-close-white"
-                        data-bs-dismiss="modal">
-                </button>
-
+            <div class="modal-header">
+                <h5 class="modal-title" id="modalTitle">Add product</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
-
-            <!-- Modal Body -->
             <div class="modal-body">
-
-                <form id="productForm">
-
-                    <div class="mb-3">
-                        <label class="form-label">Product Name</label>
-                        <input type="text"
-                               id="productName"
-                               class="form-control"
-                               placeholder="Enter Product Name"
-                               required>
-                    </div>
-
-                    <div class="mb-3">
-                        <label class="form-label">Product Description</label>
-                        <textarea id="productDescription"
-                                  class="form-control"
-                                  placeholder="Enter Product Description"
-                                  required></textarea>
-                    </div>
-
-                    <div class="mb-3">
-                        <label class="form-label">Product Price</label>
-                        <input type="number"
-                               id="productPrice"
-                               class="form-control"
-                               placeholder="Enter Product Price"
-                               min="0"
-                               step="0.01"
-                               required>
-                    </div>
-
-                    <div class="mb-3">
-                        <label class="form-label">Product Variation</label>
-                        <input type="text"
-                               id="productVariation"
-                               class="form-control"
-                               placeholder="Example: Small, Medium, Large"
-                               required>
-                    </div>
-
-                    <div class="text-end">
-
-                        <button type="button"
-                                class="btn btn-secondary"
-                                data-bs-dismiss="modal">
-                            Close
-                        </button>
-
-                        <button type="submit"
-                                class="btn btn-primary">
-                            Save Product
-                        </button>
-
-                    </div>
-
+                <form id="productForm" asp-controller="Dashboard" asp-action="AddProduct" method="post">
+                    <input type="hidden" id="productId" name="ProductId" value="0">
+                    <label class="form-label" for="productName">Name</label>
+                    <input id="productName" name="ProductName" class="form-control mb-3" required>
+                    <label class="form-label" for="productDescription">Description</label>
+                    <textarea id="productDescription" name="ProductDescription" class="form-control mb-3" required></textarea>
+                    <label class="form-label" for="productPrice">Price (Rs)</label>
+                    <input id="productPrice" name="ProductPrice" type="number" min="0" step="0.01" class="form-control mb-3" required>
+                    <label class="form-label" for="productVariation">Variation</label>
+                    <input id="productVariation" name="ProductVariation" class="form-control mb-4" placeholder="Small, Medium, Large" required>
+                    <button type="submit" id="saveButton" class="btn btn-main w-100">Add product</button>
                 </form>
-
             </div>
-
         </div>
-
     </div>
-
 </div>
 
+@section Scripts {
+    <script>
+        // One popup is used for both Add and Edit
+        document.getElementById("productModal").addEventListener("show.bs.modal", function (e) {
+            const data = e.relatedTarget.dataset;
+            const editing = Boolean(data.id);
+            const title = editing ? "Edit product" : "Add product";
 
-<!-- Bootstrap JavaScript -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+            document.getElementById("productForm").action = editing
+                ? "@Url.Action("EditProduct", "Dashboard")"
+                : "@Url.Action("AddProduct", "Dashboard")";
+            document.getElementById("modalTitle").textContent = title;
+            document.getElementById("saveButton").textContent = editing ? "Save changes" : title;
 
-
-<!-- Custom JavaScript -->
-<script>
-
-    document.getElementById("productForm")
-        .addEventListener("submit", function(e) {
-
-            e.preventDefault();
-
-            // Get Input Values
-            let productName = document.getElementById("productName").value;
-
-            let productDescription = document.getElementById("productDescription").value;
-
-            let productPrice = document.getElementById("productPrice").value;
-
-            let productVariation = document.getElementById("productVariation").value;
-
-
-            // Create Table Row
-            let table = document.getElementById("productTable");
-
-            let row = document.createElement("tr");
-
-            let values = [
-                productName,
-                productDescription,
-                productPrice,
-                productVariation
-            ];
-
-            values.forEach(value => {
-                let td = document.createElement("td");
-                td.textContent = value;
-                row.appendChild(td);
-            });
-
-            // Create Action Buttons
-            let actionTd = document.createElement("td");
-
-            actionTd.innerHTML = `
-            <button class="btn btn-warning btn-sm">Edit</button>
-            <button class="btn btn-danger btn-sm">Delete</button>
-        `;
-
-            row.appendChild(actionTd);
-
-            table.appendChild(row);
-
-
-            // Reset Form
-            document.getElementById("productForm").reset();
-
-            // Close Modal
-            let modalElement = document.getElementById("productModal");
-
-            let modal = bootstrap.Modal.getInstance(modalElement);
-
-            modal.hide();
-
-            alert("Product Added Successfully!");
-
+            document.getElementById("productId").value = data.id || 0;
+            document.getElementById("productName").value = data.name || "";
+            document.getElementById("productDescription").value = data.description || "";
+            document.getElementById("productPrice").value = data.price || "";
+            document.getElementById("productVariation").value = data.variation || "";
         });
-
-</script>
+    </script>
+}
